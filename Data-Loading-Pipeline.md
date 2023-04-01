@@ -16,13 +16,13 @@ daily(Daily DAG) --> DynamicDAG8(Amalivre AMALIV_E DAG Run) -.-> FOLIO{{Okapi AP
 ### Example Gobi YANKEE DAG Run
 ```mermaid
 flowchart TD
-daily((Daily DAG Run))--Triggers Gobi DAG Run --> GobiYANKEE((Gobi YANKEE DAG Run))
-GobiYANKEE((Gobi YANKEE DAG Run)) --> FTPTask[SFTP Task] -- Connects and downloads file --> GOBI(Gobi FTP Site)
+daily(Daily DAG Run)--Triggers Gobi DAG Run --> GobiYANKEE(Gobi YANKEE DAG Run)
+GobiYANKEE(Gobi YANKEE DAG Run) --> FTPTask[SFTP Task] -- Connects and downloads file --> GOBI(Gobi FTP Site)
 FTPTask[SFTP Task] --> MARCBibTask[MARC file Backup]
 FTPTask[SFTP Task] --> MARCModTask[MARC Modification]
 MARCModTask[MARC Modification] --> MARCBatchFileTask[Create MARC record Batches]
 MARCBatchFileTask[Create MARC record Batches] -- Uses Okapi APIs --> FOLIODataImportTasks[FOLIO Data Import]
-FOLIODataImport[FOLIO Data Import] -- Generates Report --> ReportTask[Report Task]
-ReportTask[Report Task] -- REST API --> VendorManagementApp((Updates Vendor Management App))
+FOLIODataImportTasks[FOLIO Data Import] -- Generates Report --> ReportTask[Report Task]
+FOLIODataImportTasks[FOLIO Data Import] -- REST API --> VendorManagementApp(Updates Vendor Management App)
 ReportTask[Report Task] --> EmailUsersTask[Emails Users]
 ```
