@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-vendorApp([Vendor Management App]) -. Queries REST API .- daily(Daily DAG)
+vendorApp([Vendor Management App]) -. Queries REST API? .- daily(Daily DAG)
 daily(Daily DAG) --> DynamicDAG1(Gobi YANKEE DAG Run) -.-> FOLIO{{Okapi API}}
 daily(Daily DAG) --> DynamicDAG2(Gobi YANKEE_APPR DAG Run)  -.-> FOLIO{{Okapi API}}
 daily(Daily DAG) --> DynamicDAG3(Gobi YANKEE_EBOOK DAG Run) -.-> FOLIO{{Okapi API}}
@@ -26,3 +26,7 @@ FOLIODataImportTasks[FOLIO Data Import] -- Generates Report --> ReportTask[Repor
 FOLIODataImportTasks[FOLIO Data Import] -- REST API --> VendorManagementApp(Updates Vendor Management App)
 ReportTask[Report Task] --> EmailUsersTask[Emails Users]
 ```
+### Open questions:
+- Do we need a daily DAG to query the Vendor Management App? 
+- Can the Individual DAG runs be scheduled based on Vendor Management App information?
+- Can the Vendor Management just update an Airflow Connection for each FOLIO Interface when changed?
