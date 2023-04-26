@@ -3,11 +3,41 @@
 title: Database Model for Data Loading Management App Plugin
 ---
 erDiagram
-    vendor ||--|| FOLIO_Organization : corresponds_to
-    FOLIO_Organization ||--|{ FOLIO_Org_Interface : has_one_or_more
-    vendor ||--|{ FOLIO_Org_Interface : knows_about
-    vendor ||--|{ job_run : has
-    job_run ||--|| FOLIO_Org_Interface : gets_credentials_from
-    job_run }|--|| job_status : has 
-    job_run ||--|{ file : has
+    VENDOR-INTERFACE {
+        string vendor_name
+        string folio_organization_id
+        string folio_interface_id
+        string folio_data_import_profile_id
+        string file_pattern
+        string remote_path
+        string airflow_job_id_maybe
+        boolean active
+    }
+    FILE {
+        string vendor_interface_id FK
+        string filename
+        datetime vendor_timestamp
+        integer filesize
+        enum status
+    }
+    DATALOAD {
+        string vendor_interface_id FK
+        string file_id FK
+        datetime created
+        string airflow_job_run_id_maybe
+        enum status
+        string additional_info 
+    }
+    folio_organization {
+        string whatever_FOLIO_stores
+        string interfaces FK
+    }
+    folio_org_interface {
+        string whatever_FOLIO_stores
+    }
+    VENDOR-INTERFACE ||--|| folio_organization : gets_info_from
+    VENDOR-INTERFACE ||--|{ folio_org_interface : gets_info_from
+    VENDOR-INTERFACE ||--|{ FILE : has
+    FILE ||--|| DATALOAD : has
+    folio_organization ||--|{ folio_org_interface : has_one_or_more
 ```
