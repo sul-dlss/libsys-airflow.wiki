@@ -6,7 +6,9 @@ erDiagram
     VENDOR {
         string display_name
         string folio_organization_uuid
-        boolean active
+        string vendor_code_from_folio 
+        string acquisitions_unit_from_folio
+        boolean has_active_vendor_interfaces
     }
     VENDOR-INTERFACE {
         string vendor FK
