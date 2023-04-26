@@ -14,7 +14,7 @@ erDiagram
         string vendor FK
         string display_name
         string folio_interface_uuid
-        string folio_data_import_profile_id
+        string folio_data_import_profile_uuid
         string file_pattern
         string remote_path
         string airflow_job_url_if_possible
