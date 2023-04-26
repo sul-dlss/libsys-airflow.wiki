@@ -39,10 +39,12 @@ erDiagram
     folio_org_interface {
         string whatever_FOLIO_stores
     }
-    VENDOR ||--|{ VENDOR-INTERFACE : has_one_or_more
-    VENDOR ||--|| folio_organization : gets_info_from
-    VENDOR-INTERFACE ||--|{ folio_org_interface : gets_info_from
-    VENDOR-INTERFACE ||--|{ FILE : has
-    FILE ||--|| DATALOAD : has
-    folio_organization ||--|{ folio_org_interface : has_one_or_more
+    VENDOR ||--|{ VENDOR-INTERFACE : ""
+    VENDOR ||--|| folio_organization : "gets info from"
+    VENDOR-INTERFACE ||--|{ folio_org_interface : "gets info from"
+    VENDOR-INTERFACE ||--|{ FILE : ""
+    FILE ||--|| DATALOAD : ""
+    folio_organization ||--|{ folio_org_interface : ""
+    style folio_organization fill:#f9f
+    style folio_org_interface fill:#f9f
 ```
