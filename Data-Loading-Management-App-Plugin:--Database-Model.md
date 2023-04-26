@@ -35,6 +35,7 @@ erDiagram
     folio_org_interface {
         string whatever_FOLIO_stores
     }
+    VENDOR ||-|{ VENDOR-INTERACE : has_one_or_more
     VENDOR-INTERFACE ||--|| folio_organization : gets_info_from
     VENDOR-INTERFACE ||--|{ folio_org_interface : gets_info_from
     VENDOR-INTERFACE ||--|{ FILE : has
