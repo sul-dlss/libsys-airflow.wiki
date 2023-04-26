@@ -4,17 +4,18 @@ title: Database Model for Data Loading Management App Plugin
 ---
 erDiagram
     VENDOR {
-        string folio_organization_id
-        string vendor_interfaces FK
+        string display_name
+        string folio_organization_uuid
+        boolean active
     }
     VENDOR-INTERFACE {
         string vendor FK
-        string vendor_display_name
-        string folio_interface_id
+        string display_name
+        string folio_interface_uuid
         string folio_data_import_profile_id
         string file_pattern
         string remote_path
-        string airflow_job_id_maybe
+        string airflow_job_url_if_possible
         boolean active
     }
     FILE {
@@ -28,7 +29,7 @@ erDiagram
         string vendor_interface_id FK
         string file_id FK
         datetime created
-        string airflow_job_run_id_maybe
+        string airflow_job_run_url_if_possible
         enum status
         string additional_info 
     }
