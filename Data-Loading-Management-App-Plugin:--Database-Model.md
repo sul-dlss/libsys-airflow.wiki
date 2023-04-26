@@ -17,8 +17,9 @@ erDiagram
         string folio_data_import_profile_uuid
         string file_pattern
         string remote_path
-        string airflow_job_url_if_possible
+        integer processing_delay_in_days
         boolean active
+        string airflow_job_url_if_possible
     }
     FILE {
         string vendor_interface_id FK
