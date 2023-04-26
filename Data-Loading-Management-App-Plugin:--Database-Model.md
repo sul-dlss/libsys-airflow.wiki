@@ -4,7 +4,7 @@ title: Database Model for Data Loading Management App Plugin
 ---
 erDiagram
     VENDOR-INTERFACE {
-        string vendor_name
+        string vendor_display_name
         string folio_organization_id
         string folio_interface_id
         string folio_data_import_profile_id
