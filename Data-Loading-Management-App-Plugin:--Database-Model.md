@@ -45,6 +45,4 @@ erDiagram
     VENDOR-INTERFACE ||--|{ FILE : ""
     FILE ||--|| DATALOAD : ""
     folio_organization ||--|{ folio_org_interface : ""
-    style folio_organization fill:#f9f
-    style folio_org_interface fill:#f9f
 ```
