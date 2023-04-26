@@ -3,9 +3,13 @@
 title: Database Model for Data Loading Management App Plugin
 ---
 erDiagram
-    VENDOR-INTERFACE {
-        string vendor_display_name
+    VENDOR {
         string folio_organization_id
+        string vendor_interfaces FK
+    }
+    VENDOR-INTERFACE {
+        string vendor FK
+        string vendor_display_name
         string folio_interface_id
         string folio_data_import_profile_id
         string file_pattern
@@ -35,8 +39,8 @@ erDiagram
     folio_org_interface {
         string whatever_FOLIO_stores
     }
-    VENDOR ||-|{ VENDOR-INTERACE : has_one_or_more
-    VENDOR-INTERFACE ||--|| folio_organization : gets_info_from
+    VENDOR ||--|{ VENDOR-INTERFACE : has_one_or_more
+    VENDOR ||--|| folio_organization : gets_info_from
     VENDOR-INTERFACE ||--|{ folio_org_interface : gets_info_from
     VENDOR-INTERFACE ||--|{ FILE : has
     FILE ||--|| DATALOAD : has
