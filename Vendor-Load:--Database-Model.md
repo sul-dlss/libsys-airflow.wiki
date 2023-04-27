@@ -19,12 +19,17 @@ erDiagram
         string remote_path
         integer processing_delay_in_days
         boolean active
-        string airflow_job_url_if_possible
     }
     FILE {
         string vendor_interface_id FK
-        string filename
+        string vendor_filename
         datetime vendor_timestamp
+        integer filesize
+        enum status
+    }
+    FILE-PART {
+        string file_id FK
+        string file_name
         integer filesize
         enum status
     }
@@ -32,7 +37,7 @@ erDiagram
         string vendor_interface_id FK
         string file_id FK
         datetime created
-        string airflow_job_run_url_if_possible
+        string dag_run_id
         enum status
         string additional_info 
     }
@@ -47,6 +52,7 @@ erDiagram
     VENDOR ||--|| folio_organization : "gets info from"
     VENDOR-INTERFACE ||--|{ folio_org_interface : "gets info from"
     VENDOR-INTERFACE ||--|{ FILE : ""
-    FILE ||--|| DATALOAD : ""
+    FILE ||--|{ FILE-PART : ""
+    FILE-PART ||--|| DATALOAD : ""
     folio_organization ||--o{ folio_org_interface : ""
 ```
