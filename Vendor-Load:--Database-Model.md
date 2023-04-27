@@ -1,6 +1,6 @@
 ```mermaid
 ---
-title: Database Model for Data Loading Management App Plugin
+title: Database Model for Vendor Load (Flask Plugin)
 ---
 erDiagram
     VENDOR {
