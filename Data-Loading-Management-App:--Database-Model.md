@@ -48,5 +48,5 @@ erDiagram
     VENDOR-INTERFACE ||--|{ folio_org_interface : "gets info from"
     VENDOR-INTERFACE ||--|{ FILE : ""
     FILE ||--|| DATALOAD : ""
-    folio_organization ||--|{ folio_org_interface : ""
+    folio_organization ||--o{ folio_org_interface : ""
 ```
