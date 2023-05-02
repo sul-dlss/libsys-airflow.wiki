@@ -15,6 +15,7 @@ erDiagram
         string display_name
         string folio_interface_uuid
         string folio_data_import_profile_uuid
+        string folio_data_import_profile_name
         string file_pattern
         string remote_path
         integer processing_delay_in_days
