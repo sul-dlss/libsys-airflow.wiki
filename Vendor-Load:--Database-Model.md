@@ -18,6 +18,7 @@ erDiagram
         string file_pattern
         string remote_path
         integer processing_delay_in_days
+        string processing_dag
         boolean active
     }
     FILE {
