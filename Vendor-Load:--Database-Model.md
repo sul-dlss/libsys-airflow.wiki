@@ -50,9 +50,13 @@ erDiagram
     folio_org_interface {
         string whatever_FOLIO_stores
     }
+    folio_data_import_profile {
+        string whatever_FOLIO_stores
+    }
     VENDOR ||--|{ VENDOR-INTERFACE : ""
     VENDOR ||--|| folio_organization : "gets info from"
     VENDOR-INTERFACE ||--|{ folio_org_interface : "gets info from"
+    VENDOR-INTERFACE ||--|{ folio_data_import_profile : "gets info from"
     VENDOR-INTERFACE ||--|{ FILE : ""
     FILE ||--|{ FILE-PART : ""
     FILE-PART ||--|| DATALOAD : ""
