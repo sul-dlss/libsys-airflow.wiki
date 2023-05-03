@@ -37,10 +37,11 @@ erDiagram
     }
     DATALOAD {
         string vendor_interface_id FK
-        string file_id FK
+        string file_part FK
         datetime created
         string dag_run_id
         enum status
+        datetime run_timestamp
         string additional_info 
     }
     folio_organization {
