@@ -25,23 +25,31 @@ erDiagram
     FILE {
         string vendor_interface_id FK
         string vendor_filename
-        datetime vendor_timestamp
         integer filesize
+        datetime created
+        datetime updated
+        datetime vendor_timestamp
+        datetime loaded_timestamp
         enum status
     }
     FILE-PART {
         string file_id FK
         string file_name
         integer filesize
+        datetime created
+        datetime updated
+        datetime loaded
         enum status
     }
     DATALOAD {
         string vendor_interface_id FK
         string file_part FK
         datetime created
+        datetime updated
+        datetime run_began
+        datetime run_ended
         string dag_run_id
         enum status
-        datetime run_timestamp
         string additional_info 
     }
     folio_organization {
