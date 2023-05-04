@@ -24,20 +24,20 @@ erDiagram
     }
     FILE {
         string vendor_interface_id FK
-        string vendor_filename
-        integer filesize
         datetime created
         datetime updated
+        string vendor_filename
+        integer filesize
         datetime vendor_timestamp
         datetime loaded_timestamp
         enum status
     }
     FILE-PART {
         string file_id FK
-        string file_name
-        integer filesize
         datetime created
         datetime updated
+        string file_name
+        integer filesize
         datetime loaded
         enum status
     }
