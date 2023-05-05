@@ -72,8 +72,8 @@ erDiagram
     VENDOR_INTERFACES ||--|{ folio_org_interface : "gets info from"
     VENDOR_INTERFACES ||--|{ folio_data_import_profile : "gets info from"
     VENDOR_INTERFACES ||--|{ VENDOR_FILES : ""
-    VENDOR_INTERFACES ||--|{ VENDOR_DATALOADS : ""
     VENDOR_FILES ||--|{ VENDOR_FILE_PARTS : ""
     VENDOR_FILE_PARTS ||--|| VENDOR_DATALOADS : ""
+    VENDOR_INTERFACES |{--|| VENDOR_DATALOADS : "used by"
     folio_organization ||--o{ folio_org_interface : ""
 ```
