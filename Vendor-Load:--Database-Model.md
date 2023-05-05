@@ -3,15 +3,17 @@
 title: Database Model for Vendor Load (Flask Plugin)
 ---
 erDiagram
-    VENDOR {
+    VENDORS {
+        integer id
         string display_name
         string folio_organization_uuid
         string vendor_code_from_folio 
         string acquisitions_unit_from_folio
         boolean has_active_vendor_interfaces
     }
-    VENDOR-INTERFACE {
-        string vendor FK
+    VENDOR_INTERFACES {
+        integer id
+        integer vendor_id FK
         string display_name
         string folio_interface_uuid
         string folio_data_import_profile_uuid
@@ -22,8 +24,9 @@ erDiagram
         string processing_dag
         boolean active
     }
-    FILE {
-        string vendor_interface_id FK
+    VENDOR_FILES {
+        integer id
+        integer vendor_interface_id FK
         datetime created
         datetime updated
         string vendor_filename
@@ -32,8 +35,9 @@ erDiagram
         datetime loaded_timestamp
         enum status
     }
-    FILE-PART {
-        string file_id FK
+    VENDOR_FILE_PARTS {
+        integer id
+        integer vendor_file_id FK
         datetime created
         datetime updated
         string file_name
@@ -41,9 +45,10 @@ erDiagram
         datetime loaded
         enum status
     }
-    DATALOAD {
-        string vendor_interface_id FK
-        string file_part FK
+    VENDOR_DATALOADS {
+        integer id
+        integer vendor_interface_id FK
+        integer vendor_file_part_id FK
         datetime created
         datetime updated
         datetime run_began
@@ -62,12 +67,12 @@ erDiagram
     folio_data_import_profile {
         string whatever_FOLIO_stores
     }
-    VENDOR ||--|{ VENDOR-INTERFACE : ""
-    VENDOR ||--|| folio_organization : "gets info from"
-    VENDOR-INTERFACE ||--|{ folio_org_interface : "gets info from"
-    VENDOR-INTERFACE ||--|{ folio_data_import_profile : "gets info from"
-    VENDOR-INTERFACE ||--|{ FILE : ""
-    FILE ||--|{ FILE-PART : ""
-    FILE-PART ||--|| DATALOAD : ""
+    VENDORS ||--|{ VENDOR_INTERFACES : ""
+    VENDORS ||--|| folio_organization : "gets info from"
+    VENDOR_INTERFACES ||--|{ folio_org_interface : "gets info from"
+    VENDOR_INTERFACES ||--|{ folio_data_import_profile : "gets info from"
+    VENDOR_INTERFACES ||--|{ VENDOR_FILES : ""
+    VENDOR_FILES ||--|{ VENDOR_FILE_PARTS : ""
+    VENDOR_FILE_PARTS ||--|| VENDOR_DATALOADS : ""
     folio_organization ||--o{ folio_org_interface : ""
 ```
