@@ -38,7 +38,7 @@ erDiagram
     VENDOR_DATALOADS {
         integer id
         integer vendor_interface_id FK
-        integer vendor_file_part_id FK
+        integer vendor_file_id FK
         datetime created
         datetime updated
         datetime run_began
