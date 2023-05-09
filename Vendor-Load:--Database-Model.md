@@ -58,7 +58,7 @@ erDiagram
     }
     VENDORS ||--|{ VENDOR_INTERFACES : ""
     VENDORS ||--|| folio_organization : "gets info from"
-    VENDOR_INTERFACES ||--|{ folio_org_interface : "gets info from"
+    VENDOR_INTERFACES ||--|| folio_org_interface : "gets info from"
     VENDOR_INTERFACES ||--|{ folio_data_import_profile : "gets info from"
     VENDOR_INTERFACES ||--|{ VENDOR_FILES : ""
     VENDOR_FILES ||--|| FILE_DATALOADS : ""
