@@ -62,6 +62,6 @@ erDiagram
     VENDOR_INTERFACES ||--|| folio_data_import_profile : "gets info from"
     VENDOR_INTERFACES ||--|{ VENDOR_FILES : ""
     VENDOR_FILES ||--|| FILE_DATALOADS : ""
-    VENDOR_INTERFACES |{--|| FILE_DATALOADS : "used by"
+    VENDOR_INTERFACES ||--|{ FILE_DATALOADS : "used by"
     folio_organization ||--o{ folio_org_interface : ""
 ```
