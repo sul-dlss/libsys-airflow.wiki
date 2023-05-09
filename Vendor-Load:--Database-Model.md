@@ -35,17 +35,16 @@ erDiagram
         datetime loaded_timestamp
         enum status
     }
-    VENDOR_DATALOADS {
+    FILE_DATALOADS {
         integer id
-        integer vendor_interface_id FK
         integer vendor_file_id FK
         datetime created
         datetime updated
+        string dag_run_id
         datetime run_began
         datetime run_ended
-        string dag_run_id
         enum status
-        string additional_info 
+        text additional_info 
     }
     folio_organization {
         string whatever_FOLIO_stores
@@ -62,7 +61,7 @@ erDiagram
     VENDOR_INTERFACES ||--|{ folio_org_interface : "gets info from"
     VENDOR_INTERFACES ||--|{ folio_data_import_profile : "gets info from"
     VENDOR_INTERFACES ||--|{ VENDOR_FILES : ""
-    VENDOR_FILES ||--|| VENDOR_DATALOADS : ""
-    VENDOR_INTERFACES |{--|| VENDOR_DATALOADS : "used by"
+    VENDOR_FILES ||--|| FILE_DATALOADS : ""
+    VENDOR_INTERFACES |{--|| FILE_DATALOADS : "used by"
     folio_organization ||--o{ folio_org_interface : ""
 ```
