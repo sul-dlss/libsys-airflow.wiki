@@ -20,6 +20,7 @@ erDiagram
         string folio_data_import_profile_name
         string file_pattern
         string remote_path
+        json processing_options
         integer processing_delay_in_days
         string processing_dag
         boolean active
@@ -34,17 +35,8 @@ erDiagram
         datetime vendor_timestamp
         datetime loaded_timestamp
         enum status
-    }
-    FILE_DATALOADS {
-        integer id
-        integer vendor_file_id FK
-        datetime created
-        datetime updated
+        date expected_execution
         string dag_run_id
-        datetime run_began
-        datetime run_ended
-        enum status
-        text additional_info 
     }
     folio_organization {
         string whatever_FOLIO_stores
@@ -61,7 +53,5 @@ erDiagram
     VENDOR_INTERFACES ||--|| folio_org_interface : "gets info from"
     VENDOR_INTERFACES ||--|| folio_data_import_profile : "gets info from"
     VENDOR_INTERFACES ||--|{ VENDOR_FILES : ""
-    VENDOR_FILES ||--|| FILE_DATALOADS : ""
-    VENDOR_INTERFACES ||--|{ FILE_DATALOADS : ""
     folio_organization ||--o{ folio_org_interface : ""
 ```
