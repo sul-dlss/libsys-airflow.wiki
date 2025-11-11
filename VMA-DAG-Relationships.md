@@ -7,20 +7,6 @@ graph TD;
     data_fetcher[data_fetcher DAG] -- Adds VendorFile rows --> B@{ shape: cyl, label: "VMA Database" };
 
 ```
-### data_fetcher_scheduler DAG
-#### generate_dag_run_conf task
-Sends a large list of vendor configurations to the `data_fetcher DAG`
-```
-[...{
-"dataload_profile_uuid":"5d460f9d-7414-4695-9018-b7d4f49698e3"
-"filename_regex":"^\d+\.(22musblo)\.(inv|\d+\.inv)\.mrc"
-"remote_path":"marc"
-"vendor_code":"HARRAS-SUL"
-"vendor_interface_name":"Harrassowitz - Music score Approval orders"
-"vendor_interface_uuid":"bd5bc8aa-e05b-4eb3-b28a-3df1894bac6d"
-"vendor_uuid":"bfb3b363-3f0d-5f27-81df-3650cf825717"
-}...]
-```
 ## Processing/sending to Data Import
 ```mermaid
 graph TD;
