@@ -10,6 +10,10 @@ graph TD;
 
 ## Processing/sending to Data Import
 ```mermaid
-
-
+graph TD;
+     B@{ shape: cyl, label: "VMA Database" } -- VendorFiles and VendorInterfaces --> folio_processing_scheduler[folio_processing_scheduler DAG];
+     folio_processing_scheduler[folio_processing_scheduler DAG] -- Triggers multiple DAGs hourly --> default_data_processor[default_data_processor DAG];
+     A@{ shape: lin-cyl, label: "Airflow filesystem" } -- File is read from filesystem --> default_data_processor[default_data_processor DAG];
+     default_data_processor[default_data_processor DAG] <-- Creates a Data Import Job with File --> FOLIO;
+     default_data_processor[default_data_processor DAG] -- Updates VendorFile --> B@{ shape: cyl, label: "VMA Database" };
 ```
